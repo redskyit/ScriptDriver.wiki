@@ -6,7 +6,7 @@ The test engine processes test scripts which comprise lists of commands and test
 
 The parser consumes words and strings separated by white space.  // and /* ... */ comments are also supported.
 
-  keyword keyword "string" ...
+  keyword keyword <b><i>"string"</b></i> ...
 
 Some commands enclose their arguments in { ... } braces generally where the number of arguments may vary for example when calling an external script or defining an alias.
 
@@ -15,7 +15,7 @@ Commands can appear on the same line or separate lines, it doesn't matter, as ne
 == Control ==
 
 ; browser option
-: Syntax: browser option "option string"
+: Syntax: browser option <b><i>"option string"</b></i>
 : Adds an option to the browser command line.
 
 ; browser start
@@ -23,23 +23,23 @@ Commands can appear on the same line or separate lines, it doesn't matter, as ne
 : Start the browser using the options defined so far.
 
 ; browser size
-: Syntax: browser size w,h
+: Syntax: browser size <b><i>w,h</b></i>
 : Sizes the browser window to the specified width and height.
 
 ; browser pos
-: Syntax: browser pos x,y
+: Syntax: browser pos <b><i>x,y</b></i>
 : Moves the browse window to the specified screen position.
 
 ; browser get
-: Syntax: browser get "url"
+: Syntax: browser get <b><i>"url"</b></i>
 : Navigate the browser window to the specified url.
 
 ; include
-: Syntax: include "filename"
+: Syntax: include <b><i>"filename"</b></i>
 : Load and run the specified script
 
 ; alias
-: Syntax: alias name { statements ... }
+: Syntax: alias <b><i>name</b></i> { statements ... }
 : Define an alias that can be called using its name
 
 ; debugger
@@ -47,11 +47,11 @@ Commands can appear on the same line or separate lines, it doesn't matter, as ne
 : Used to aid debugging the test engine, allows setting of a breakpoint within a script
 
 ; sleep
-: Syntax: sleep <seconds>
+: Syntax: sleep <b><i>seconds</i></b>
 : Pause execution for the specified number of seconds
 
 ; wait
-: Syntax: wait <seconds>
+: Syntax: wait <b><i>seconds</b></i>
 : Used to specify a timeout for following select statments, allowing the script to wait for elements to become available but respond to them as soon as they do (whereas sleep always waits for the specified duration)
 
 ; if
@@ -59,35 +59,35 @@ Commands can appear on the same line or separate lines, it doesn't matter, as ne
 : If the test-statements yeild a positive result (only selectors can do this) the then part is processed otherwise the else part is processed.
 
 ; call
-: Syntax: call <verb> <arg> ... end
+: Syntax: call <b><i>verb</b></i> { <b><i>arg ...</b></i> }
 : Call RegressionTest.test(verb, args) in the executing web page.
 
 ; alert
-: Syntax: alert <verb>
+: Syntax: alert <b><i>verb</b></i>
 : Allows the script to respond to browser alerts.  Only supported <verb> is accept which OKs the dialog.
 
 == Selectors ==
 
 ; test-id, field, id
-: Syntax: test-id "id-string"
+: Syntax: test-id <b><i>"id-string"</b></i>
 : Locate an element with a test-id attribute matching id-string and make it the current context.
 
 ; select
-: Syntax: select "css-selector"
+: Syntax: select <b><i>"css-selector"</b></i>
 : Locate an element using css-selector and make it the current context.
 
 ; xpath
-: Syntax: xpath "xpath-expression"
+: Syntax: xpath <b><i>"xpath-expression"</b></i>
 : Locate an element using xpath-expression and make it the current context.
 
 == Tests ==
 
 ; check
-: Syntax: [not] check "string-value"
+: Syntax: [not] check <b><i>"string-value"</b></i>
 : Tests if the current elements's value or text node (depending on type of element) matches string-value, if not aborts the test.
 
 ; tag
-: Syntax: tag "tag-name"
+: Syntax: tag <b><i>"tag-name"</b></i>
 : Test if the current element's tag name matches tag-name, if not aborts the test.
 
 ; displayed
@@ -103,11 +103,11 @@ Commands can appear on the same line or separate lines, it doesn't matter, as ne
 : Tests if the current element is selected, if not aborts the test.
 
 ; at
-: Syntax: at <x>,<y>
+: Syntax: at <b><i>x,y</b></i>
 : Test if the location of the current context is at the specified position, if not aborts the test.
 
 ; size
-: Syntax: size <x>,<y>
+: Syntax: size x,y
 : Test if the location of the current context size matches the specified size, if not aborts the test.
 
 == Info ==
@@ -127,11 +127,11 @@ Commands can appear on the same line or separate lines, it doesn't matter, as ne
 : clears the current context's input data.
 
 ; send
-: Syntax: send "string"
+: Syntax: send <b><i>"string"</b></i>
 : sends characters to current context.  Note that this does not replace the current contents, it adds to them.
 
 ; set
-: Syntax: set "string"
+: Syntax: set <b><i>"string"</b></i>
 : set the current context to the specified value.  The set command is equivalent to doing a clear send "string".
 
 ; click
@@ -139,7 +139,7 @@ Commands can appear on the same line or separate lines, it doesn't matter, as ne
 : Clicks the current context.
 
 ; mouse
-: Syntax: mouse { cmds ... }
+: Syntax: mouse { <b><i>cmds ...</b></i> }
 : Starts a sequence of mouse movements in relation to the current context.
 
 === Mouse Commands ===
