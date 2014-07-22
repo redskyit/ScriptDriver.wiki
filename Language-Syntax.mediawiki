@@ -40,11 +40,11 @@ Commands can appear on the same line or separate lines, it doesn't matter, as ne
 
 ; alias
 : Syntax: alias <b><i>name</i></b> { statements ... }
-: Define an alias that can be called using its name
+: Define an alias that can be called using its name.  Aliases become keywords that can be used anywhere a keyword can.  Aliases do not currently support passing arguments.
 
 ; debugger
 : Syntax: debugger
-: Used to aid debugging the test engine, allows setting of a breakpoint within a script
+: Used to aid debugging the test engine, allows setting of a breakpoint within a script when running the engine under eclipse.
 
 ; sleep
 : Syntax: sleep <b><i>seconds</i></b>
@@ -52,11 +52,11 @@ Commands can appear on the same line or separate lines, it doesn't matter, as ne
 
 ; wait
 : Syntax: wait <b><i>seconds</i></b>
-: Used to specify a timeout for following select statments, allowing the script to wait for elements to become available but respond to them as soon as they do (whereas sleep always waits for the specified duration)
+: Used to specify a timeout for following select statements, allowing the script to wait for elements to become available but respond to them as soon as they do (whereas sleep always waits for the specified duration).  This allows scripts to perform as fast a possible but be able to cater for subtile timing differences between runs.
 
 ; if
-: Syntax: if test-statements then statements else statements endif
-: If the test-statements yeild a positive result (only selectors can do this) the then part is processed otherwise the else part is processed.
+: Syntax: if <b><i>test-statements</i></b> then <b><i>statements</i></b> else <b><i>statements</i></b> endif
+: If the test-statements yield a positive result (only selectors can do this) the then part is processed otherwise the else part is processed.
 
 ; call
 : Syntax: call <b><i>verb</i></b> { <b><i>arg ...</i></b> }
@@ -119,6 +119,19 @@ Commands can appear on the same line or separate lines, it doesn't matter, as ne
 ; dump
 : Syntax: dump
 : Dumps the info for all elements with a test-id in a form suitable for inclusion in a test script.
+
+; log
+: Syntax: log dump
+: Dumps the browsers console.log to standard output, and then clears it.  This can be helpful when so that when a test fails, the console output can be seen at point of failure.
+
+== Events ==
+
+Event handlers are special aliases, that are called when an event occurs.  Two events are supported:
+
+    alias "--onfail" { dump log dump sleep 30000 }
+    alias "--onsuccess" { sleep 1 }
+
+As their name suggests, <b><i>--onsuccess</i></b> is called when the tests script run through to completion and <b><i>--onfail</i></b> is called whenever a test fails (which also terminates the script).
 
 == Input ==
 
@@ -184,3 +197,15 @@ All mouse commands are relative to an element.  There are two elements that can 
         center "-100,-100"
         down "200,0" "0,200" "-200,0" "0,-200" up
     }
+
+== Example Aliases ==
+
+    // Setup Some Aliases
+    alias HOME   { dump log dump call "goHome" select ".rmcMenuBar :first-child" log dump }
+    alias No     { select ".rmcAlertDialog .prompt :last-child" click sleep 0.1 }
+    alias Yes    { select ".rmcAlertDialog .prompt :first-child" click sleep 0.1 }
+    alias OK     { select ".rmcAlertDialog .buttons :first-child" click sleep 0.1 }
+    alias SBL    { select ".rmcTabStripSBL" click sleep 0.1 }
+    alias PROMPT { wait 1 select ".rmcAlertDialog .type-prompt .title" }
+    alias SYNC   { select "#signal-on" click }
+    alias ANSWER
