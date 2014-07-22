@@ -198,6 +198,8 @@ All mouse commands are relative to an element.  There are two elements that can 
         down "200,0" "0,200" "-200,0" "0,-200" up
     }
 
+== Examples ==
+
 == Example Aliases ==
 
     // Setup Some Aliases
