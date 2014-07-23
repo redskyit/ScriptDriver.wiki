@@ -55,7 +55,7 @@ Commands can appear on the same line or separate lines, it doesn't matter, as ne
 : Used to specify a timeout for following select statements, allowing the script to wait for elements to become available but respond to them as soon as they do (whereas sleep always waits for the specified duration).  This allows scripts to perform as fast a possible but be able to cater for subtile timing differences between runs.
 
 ; if
-: Syntax: if <b><i>test-statements</i></b> then <b><i>statements</i></b> else <b><i>statements</i></b> endif
+: Syntax: if <b><i>test-statement</i></b> then <b><i>statements</i></b> else <b><i>statements</i></b> endif
 : If the test-statements yield a positive result (only selectors can do this) the then part is processed otherwise the else part is processed.
 
 ; call
@@ -64,7 +64,7 @@ Commands can appear on the same line or separate lines, it doesn't matter, as ne
 
 ; alert
 : Syntax: alert <b><i>verb</i></b>
-: Allows the script to respond to browser alerts.  Only supported <verb> is accept which OKs the dialog.
+: Allows the script to respond to browser alerts.  Only supported verb is <b><i>accept</i></b> which OKs the dialog.
 
 == Selectors ==
 
