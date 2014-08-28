@@ -104,11 +104,11 @@ Commands can appear on the same line or separate lines, it doesn't matter, as ne
 
 ; at
 : Syntax: at <b><i>x,y</i></b>
-: Test if the location of the current context is at the specified position, if not aborts the test.
+: Test if the location of the current context is at the specified position, if not aborts the test.  The wildcard * can be substituted for the x position and means any x position will pass the test.
 
 ; size
-: Syntax: size x,y
-: Test if the location of the current context size matches the specified size, if not aborts the test.
+: Syntax: size w,h
+: Test if the location of the current context size matches the specified size, if not aborts the test.  The wildcard * can be substituted for the width (w) and means any width will pass the test.  A range can also be specified for the width by specifying min-width:max-width,height.
 
 == Info ==
 
