@@ -404,44 +404,44 @@ command arguments.
 
 The following mouse commands are available:-
 
-> ### `origin` | `"0,0"`
+> #### `origin` | `"0,0"`
 > Moves the mouse position to the top left corner of the current context.
 > ```
 > origin
 > "0,0"
 > ```
 >
-> ### `center` | `centre`
+> #### `center` | `centre`
 > Moves the mouse position to the center of the current context.
 > ```
 > center
 > ```
 > 
-> ### `body`
+> #### `body`
 > Moves the mouse position to the top left of the body element.
 > ```
 > body
 > ```
 > 
-> ### `down`
+> #### `down`
 > Clicks and holds the left mouse button.
 > ```
 > down
 > ```
 > 
-> ### `up`
+> #### `up`
 > Releases the left mouse button.
 > ```
 > up
 > ```
 > 
-> ### `"x,y"`
+> #### `"x,y"`
 > Moves the mouse position relatively by the specified `x`, `y` offsets.
 > ```
 > "-100,100"
 > ```
 >
-> ### `click`
+> #### `click`
 > Performs a left mouse click at the current position.
 > ```
 > click
