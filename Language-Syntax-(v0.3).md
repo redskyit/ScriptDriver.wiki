@@ -348,9 +348,10 @@ Takes a screen shot of the current browser window and saves it to the named file
 The path is relative to the current directory or can be absolute if it begins with
 a / or a drive letter as in C:.  If a `default screenshot` path is specified and
 the path specified here is relative, the default screenshot path is prepended to
-this path to build the full path name.
+this path to build the full path name.  Screen shots are output in PNG format.
 ```
-screenshot "<path>"
+screenshot "<path>/<name>.png"
+screenshot "<name>.png"
 ```
 
 Events
