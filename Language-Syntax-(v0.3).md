@@ -404,10 +404,13 @@ set "$(<name>)"
 set "Test $(<name>)"
 ```
 
-### `click`
-Clicks the currently selected element (see selection)
+### `click` | `click-now`
+The `click` command clicks the currently selected element (see selection).  The script engine will wait for
+the element to become clickable before attempting to click it.  This is not always desirable, particularly when
+the element that matches the current selector changes.  Waiting does not pick up this new element so the click just waits until it times out.  For those cases, use `click-now` which will not wait for the element to become clickable, it will just try and click it, and if it fails, the normal `wait` retry logic kicks in which will reselect the element using the current selector before retrying the click.
 ```
 click
+click-now
 ```
 
 ### `scroll-into-view`
