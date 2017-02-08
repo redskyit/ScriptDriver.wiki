@@ -10,6 +10,8 @@ keyword keyword "string" 0 11 22 ...
 ```
 Some commands enclose their arguments in `{ ... }` braces generally where the number of arguments may vary for example when calling an external script or defining an alias.
 
+Aliases or functions may also take an argument name sequence defined as ```( name1, name2, .. )```.  These can be referenced inside the alias/function using ```$name``` or when embedded in a string, ```$(name)``` or ```$I(name)```.
+
 Commands can appear on the same line or separate lines, it doesn't matter, as newline behaves exactly like space.
 
 Control
@@ -70,7 +72,7 @@ Navigate backward, same as pressing the back button.
 browser back
 ``` 
 
-### `browser get`
+### `browser forward`
 Navigate forward, same as pressing the forward button..
 ```
 browser forward
