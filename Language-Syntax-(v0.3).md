@@ -58,6 +58,24 @@ Navigate the browser window to the specified url.
 browser get "<url>"
 ``` 
 
+### `browser refresh`
+Performs an F5 or CMD+R (refresh) of the browser.
+```
+browser refresh
+``` 
+
+### `browser back`
+Navigate backward, same as pressing the back button.
+```
+browser back
+``` 
+
+### `browser get`
+Navigate forward, same as pressing the forward button..
+```
+browser forward
+``` 
+
 ### `browser close`
 Close the browser window.
 ```
